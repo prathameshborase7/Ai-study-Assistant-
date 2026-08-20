@@ -1,0 +1,629 @@
+/* =========================================
+   AI STUDY ASSISTANT - UPLOAD PDF
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.upload-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: linear-gradient(135deg, #f8fafc, #eff6ff);
+  color: #0f172a;
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.upload-header {
+  max-width: 900px;
+  margin: 0 auto 30px;
+}
+
+.back-btn {
+  border: none;
+  background: white;
+  color: #2563eb;
+
+  padding: 10px 16px;
+  margin-bottom: 25px;
+
+  border-radius: 10px;
+
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06);
+}
+
+.back-btn:hover {
+  transform: translateX(-3px);
+}
+
+.upload-label {
+  margin: 0 0 8px;
+
+  color: #6366f1;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.upload-header h1 {
+  margin: 0;
+
+  font-size: 36px;
+  font-weight: 800;
+
+  color: #0f172a;
+}
+
+.upload-header p:last-child {
+  margin-top: 8px;
+
+  color: #64748b;
+  font-size: 16px;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+   ========================================= */
+
+.upload-container {
+  max-width: 900px;
+  margin: 0 auto;
+
+  padding: 30px;
+
+  background: white;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+
+  box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================
+   DROP ZONE
+   ========================================= */
+
+.drop-zone {
+  padding: 55px 25px;
+
+  border: 2px dashed #bfdbfe;
+  border-radius: 20px;
+
+  background: #f8fbff;
+
+  text-align: center;
+
+  transition: all 0.25s ease;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-2px);
+}
+
+.upload-icon {
+  width: 75px;
+  height: 75px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dbeafe;
+
+  border-radius: 20px;
+
+  font-size: 35px;
+}
+
+.drop-zone h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 22px;
+}
+
+.drop-zone p {
+  margin: 9px 0 20px;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   BROWSE BUTTON
+   ========================================= */
+
+.browse-btn {
+  display: inline-block;
+
+  padding: 12px 23px;
+
+  background: #2563eb;
+  color: white;
+
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.browse-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.file-info {
+  display: block;
+
+  margin-top: 16px;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+
+.message {
+  margin-top: 18px;
+
+  padding: 14px 17px;
+
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.error-message {
+  background: #fef2f2;
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+}
+
+.success-message {
+  background: #f0fdf4;
+  color: #15803d;
+
+  border: 1px solid #bbf7d0;
+}
+
+
+/* =========================================
+   SELECTED FILE
+   ========================================= */
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 20px;
+  padding: 15px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+}
+
+.file-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.pdf-icon {
+  width: 45px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fee2e2;
+
+  border-radius: 11px;
+
+  font-size: 21px;
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.file-details strong {
+  max-width: 650px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #0f172a;
+
+  font-size: 13px;
+}
+
+.file-details span {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.remove-btn {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+
+  background: #fee2e2;
+  color: #dc2626;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-weight: 800;
+}
+
+.remove-btn:hover {
+  background: #fecaca;
+}
+
+
+/* =========================================
+   UPLOAD BUTTON
+   ========================================= */
+
+.upload-btn {
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 15px;
+
+  border: none;
+  border-radius: 13px;
+
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #4f46e5
+  );
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.upload-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+.upload-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   SPINNER
+   ========================================= */
+
+.spinner {
+  display: inline-block;
+
+  width: 16px;
+  height: 16px;
+
+  margin-right: 8px;
+
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   AI TOOLS
+   ========================================= */
+
+.ai-section {
+  margin-top: 30px;
+
+  padding-top: 28px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+.ai-title h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 20px;
+}
+
+.ai-title p {
+  margin: 6px 0 18px;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.ai-tools {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 13px;
+}
+
+.ai-tool {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 17px;
+
+  border: 1px solid #e2e8f0;
+
+  background: white;
+
+  border-radius: 14px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.ai-tool:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.ai-tool > span {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  font-size: 20px;
+}
+
+.ai-tool.summary > span {
+  background: #dbeafe;
+}
+
+.ai-tool.quiz > span {
+  background: #ede9fe;
+}
+
+.ai-tool.chat > span {
+  background: #dcfce7;
+}
+
+.ai-tool div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.ai-tool strong {
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.ai-tool small {
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.ai-tool:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.upload-footer {
+  max-width: 900px;
+
+  margin: 25px auto 0;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   DARK MODE
+   ========================================= */
+
+body.dark .upload-page {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+body.dark .upload-header h1,
+body.dark .drop-zone h2,
+body.dark .ai-title h2,
+body.dark .file-details strong,
+body.dark .ai-tool strong {
+  color: #f8fafc;
+}
+
+body.dark .upload-header p:last-child,
+body.dark .drop-zone p,
+body.dark .file-info,
+body.dark .ai-title p,
+body.dark .ai-tool small,
+body.dark .upload-footer {
+  color: #94a3b8;
+}
+
+body.dark .upload-container,
+body.dark .back-btn,
+body.dark .ai-tool {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark .drop-zone {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+body.dark .drop-zone:hover,
+body.dark .drop-zone.drag-active {
+  background: #172554;
+  border-color: #3b82f6;
+}
+
+body.dark .selected-file {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+body.dark .ai-section {
+  border-color: #334155;
+}
+
+body.dark .pdf-icon {
+  background: #450a0a;
+}
+
+body.dark .error-message {
+  background: #450a0a;
+  border-color: #7f1d1d;
+}
+
+body.dark .success-message {
+  background: #052e16;
+  border-color: #166534;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 750px) {
+
+  .upload-page {
+    padding: 22px;
+  }
+
+  .upload-container {
+    padding: 20px;
+  }
+
+  .upload-header h1 {
+    font-size: 28px;
+  }
+
+  .ai-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .drop-zone {
+    padding: 40px 18px;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .upload-page {
+    padding: 15px;
+  }
+
+  .upload-container {
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  .drop-zone h2 {
+    font-size: 18px;
+  }
+
+  .selected-file {
+    padding: 12px;
+  }
+
+  .file-details strong {
+    max-width: 180px;
+  }
+
+}

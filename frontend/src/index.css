@@ -1,0 +1,158 @@
+/* ========================================= */
+/* PROFESSIONAL DARK MODE */
+/* ========================================= */
+
+* {
+  transition: background-color 0.35s ease,
+              color 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+body.dark {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Navbar */
+body.dark nav {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #334155;
+}
+
+/* Dashboard */
+body.dark .dashboard {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+/* Header */
+body.dark .logo h1 {
+  color: #60a5fa;
+}
+
+body.dark .logo p {
+  color: #cbd5e1;
+}
+
+/* Profile */
+body.dark .profile {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+}
+
+body.dark .profile:hover {
+  background: #2563eb;
+}
+
+/* Cards */
+body.dark .stats-card,
+body.dark .feature-card,
+body.dark .progress,
+body.dark .profile-card,
+body.dark .recent-activity,
+body.dark .info-box {
+  background: rgba(30, 41, 59, 0.95);
+  color: white;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Activity Items */
+body.dark .activity-item {
+  border-bottom: 1px solid #334155;
+}
+
+/* Inputs */
+body.dark input,
+body.dark textarea,
+body.dark select {
+  background: #334155;
+  color: white;
+  border: 1px solid #475569;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Buttons */
+body.dark button {
+  box-shadow: 0 6px 18px rgba(0,0,0,.30);
+}
+
+body.dark button:hover {
+  transform: translateY(-2px);
+}
+
+/* Progress Bar */
+body.dark .bar {
+  background: #334155;
+}
+
+body.dark .fill {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+/* Notes */
+body.dark .note-card {
+  background: #1e293b;
+  color: white;
+}
+
+/* Upload */
+body.dark .upload-card {
+  background: #1e293b;
+  color: white;
+}
+
+/* Summary */
+body.dark .summary-box {
+  background: #1e293b;
+  color: white;
+}
+
+/* Chat */
+body.dark .chat-box {
+  background: #1e293b;
+  color: white;
+}
+
+/* Text */
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark h5,
+body.dark h6,
+body.dark p,
+body.dark span,
+body.dark strong,
+body.dark label {
+  color: #f8fafc;
+}
+
+/* Links */
+body.dark a {
+  color: #60a5fa;
+}
+
+/* Scrollbar */
+body.dark::-webkit-scrollbar {
+  width: 10px;
+}
+
+body.dark::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+body.dark::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 20px;
+}
+
+body.dark::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
